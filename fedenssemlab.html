@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Gallery</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+
+        /* 1. DISPLAY IMAGES IN RESPONSIVE GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* responsive */
+            gap: 10px;
+        }
+
+        .grid img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        /* 2. MODAL FOR LARGE IMAGE VIEW */
+        #modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 3. MAKE LARGE IMAGE RESPONSIVE */
+        #modal img {
+            max-width: 90%;   /* adjusts on desktop */
+            max-height: 80vh; /* adjusts on mobile */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Project Gallery</h2>
+
+<!-- 1. IMAGE GRID -->
+<div class="grid">
+    <img src="p1.jpg" onclick="openModal(this.src)">
+    <img src="p2.jpg" onclick="openModal(this.src)">
+    <img src="p3.jpg" onclick="openModal(this.src)">
+</div>
+
+<!-- 2. MODAL -->
+<div id="modal" onclick="closeModal()">
+    <img id="modalImg">
+</div>
+
+<script>
+    /* 2. OPEN IMAGE IN MODAL */
+    function openModal(src) {
+        document.getElementById("modal").style.display = "flex";
+        document.getElementById("modalImg").src = src;
+    }
+
+    /* CLOSE MODAL */
+    function closeModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+</script>
+
+</body>
+</html>
+
